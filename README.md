@@ -12,6 +12,10 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`. On Android, publish the static files to an HTTPS host such as GitHub Pages, open the site in Chrome, and choose **Install app** or **Add to Home screen**. The first visit requires a connection to cache the app shell; saved records remain on that device.
 
+## Publish with GitHub Pages
+
+The repository includes a GitHub Actions workflow that publishes the static app when changes are pushed to `main`. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once. The expected site URL is `https://sabriimanai.github.io/Agel-cps/`.
+
 ## V1 features
 
 - French and English UI.
