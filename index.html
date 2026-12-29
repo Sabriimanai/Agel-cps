@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#102b35">
+    <meta name="description" content="Outil hors ligne de suivi de compression des comprimés.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>TAB-OPTIMIZER</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="TAB-OPTIMIZER">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span><strong>TAB-OPTIMIZER</strong><small>PHARMACEUTICAL TABLET COMPRESSION</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="connection"><i id="connection-dot"></i><span id="connection-label">Hors ligne prêt</span></span>
+        <button id="language-toggle" class="language-button" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div>
+          <p class="eyebrow" data-i18n="workspace">ESPACE DE PRODUCTION</p>
+          <h1 data-i18n="title">Suivi de compression</h1>
+          <p class="hero-copy" data-i18n="subtitle">Enregistrez les paramètres et contrôles. Les limites produit restent distinctes des mesures réelles.</p>
+        </div>
+        <div class="machine-chip"><span class="machine-icon" aria-hidden="true">▦</span><span><small data-i18n="machineProfile">PROFIL MACHINE</small><strong>PTK PR-2000</strong></span></div>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <button class="tab active" data-view="record" type="button"><span>＋</span><span data-i18n="newRecord">Nouveau contrôle</span></button>
+        <button class="tab" data-view="history" type="button"><span>◷</span><span data-i18n="history">Historique</span><b id="history-count" class="count">0</b></button>
+      </nav>
+
+      <section id="record-view" class="view">
+        <div class="safety-note"><span class="note-icon">i</span><span data-i18n="safety">Outil d'aide à l'investigation uniquement. Aucune consigne automatique de pression n'est fournie.</span></div>
+
+        <form id="record-form">
+          <section class="panel">
+            <div class="panel-heading"><span class="step">01</span><div><h2 data-i18n="productInfo">Produit et lot</h2><p data-i18n="productInfoSub">Identification et dimensions nominales</p></div></div>
+            <div class="field-grid">
+              <label class="field span-2"><span data-i18n="productName">Nom du produit</span><input name="product" required maxlength="100" autocomplete="off" data-i18n-placeholder="productPlaceholder" placeholder="Nom interne / code produit"></label>
+              <label class="field"><span data-i18n="batch">Numéro de lot</span><input name="batch" required maxlength="60" autocomplete="off" data-i18n-placeholder="batchPlaceholder" placeholder="Ex. LOT-2026-001"></label>
+              <label class="field"><span data-i18n="date">Date de fabrication</span><input name="date" type="date" required></label>
+              <label class="field"><span data-i18n="tooling">Outillage</span><select name="tooling"><option>B</option><option>BB</option><option>D</option><option>EU 35</option><option value="custom" data-i18n="customTooling">Autre (préciser)</option></select></label>
+              <label class="field hidden" id="custom-tooling-field"><span data-i18n="toolingDetails">Détail de l'outillage</span><input name="customTooling" maxlength="50"></label>
+              <label class="field"><span data-i18n="shape">Forme</span><input name="shape" maxlength="50" data-i18n-placeholder="shapePlaceholder" placeholder="Rond, ovale…"></label>
+              <label class="field"><span data-i18n="diameter">Diamètre / longueur (mm)</span><input name="dimension" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="thickness">Épaisseur nominale (mm)</span><input name="thickness" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="targetMass">Masse cible (mg)</span><input name="targetMass" type="number" min="0" step="0.01" inputmode="decimal"></label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading"><span class="step">02</span><div><h2 data-i18n="pressParameters">Paramètres de compression</h2><p data-i18n="pressSub">Valeurs relevées sur la machine — pas de recommandations</p></div></div>
+            <div class="field-grid">
+              <label class="field"><span data-i18n="turretSpeed">Vitesse tourelle (tr/min)</span><input name="turretSpeed" type="number" min="0" step="0.1" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="fillDepth">Profondeur de remplissage (mm)</span><input name="fillDepth" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="precompression">Précompression (unité machine)</span><input name="precompression" type="number" min="0" step="0.1" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="mainCompression">Compression principale (unité machine)</span><input name="mainCompression" type="number" min="0" step="0.1" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="ejection">Éjection (unité machine)</span><input name="ejection" type="number" min="0" step="0.1" inputmode="decimal"></label>
+              <label class="field"><span data-i18n="operator">Opérateur / initiales</span><input name="operator" maxlength="50"></label>
+              <label class="field span-2"><span data-i18n="pressNotes">Notes machine</span><textarea name="pressNotes" rows="2" maxlength="500"></textarea></label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading"><span class="step">03</span><div><h2 data-i18n="qualityChecks">Contrôles qualité</h2><p data-i18n="qualitySub">Saisissez séparément les plages validées et les valeurs mesurées</p></div></div>
+            <div class="range-header"><span data-i18n="test">Contrôle</span><span data-i18n="validatedRange">Plage validée</span><span data-i18n="measuredValue">Valeur mesurée</span></div>
+            <div class="quality-row">
+              <div class="quality-label"><strong data-i18n="mass">Masse</strong><small data-i18n="mg">mg</small></div>
+              <div class="range-fields"><input data-i18n-aria="massMinLabel" aria-label="Masse minimum validée (mg)" name="massMin" type="number" step="0.01" placeholder="Min"><span>–</span><input data-i18n-aria="massMaxLabel" aria-label="Masse maximum validée (mg)" name="massMax" type="number" step="0.01" placeholder="Max"></div>
+              <label class="measure-field"><span class="sr-only" data-i18n="measuredMass">Masse mesurée</span><input name="massMeasured" type="number" step="0.01" placeholder="—"></label>
+            </div>
+            <div class="quality-row">
+              <div class="quality-label"><strong data-i18n="hardness">Dureté</strong><small data-i18n="newton">N</small></div>
+              <div class="range-fields"><input data-i18n-aria="hardnessMinLabel" aria-label="Dureté minimum validée (N)" name="hardnessMin" type="number" step="0.1" placeholder="Min"><span>–</span><input data-i18n-aria="hardnessMaxLabel" aria-label="Dureté maximum validée (N)" name="hardnessMax" type="number" step="0.1" placeholder="Max"></div>
+              <label class="measure-field"><span class="sr-only" data-i18n="measuredHardness">Dureté mesurée</span><input name="hardnessMeasured" type="number" step="0.1" placeholder="—"></label>
+            </div>
+            <div class="quality-row">
+              <div class="quality-label"><strong data-i18n="friability">Friabilité</strong><small>%</small></div>
+              <div class="range-fields"><input data-i18n-aria="friabilityMinLabel" aria-label="Friabilité minimum validée (%)" name="friabilityMin" type="number" step="0.01" placeholder="Min"><span>–</span><input data-i18n-aria="friabilityMaxLabel" aria-label="Friabilité maximum validée (%)" name="friabilityMax" type="number" step="0.01" placeholder="Max"></div>
+              <label class="measure-field"><span class="sr-only" data-i18n="measuredFriability">Friabilité mesurée</span><input name="friabilityMeasured" type="number" step="0.01" placeholder="—"></label>
+            </div>
+            <div class="quality-row">
+              <div class="quality-label"><strong data-i18n="disintegration">Désagrégation</strong><small data-i18n="minutes">min</small></div>
+              <div class="range-fields"><input data-i18n-aria="disintegrationMinLabel" aria-label="Désagrégation minimum validée (min)" name="disintegrationMin" type="number" step="0.1" placeholder="Min"><span>–</span><input data-i18n-aria="disintegrationMaxLabel" aria-label="Désagrégation maximum validée (min)" name="disintegrationMax" type="number" step="0.1" placeholder="Max"></div>
+              <label class="measure-field"><span class="sr-only" data-i18n="measuredDisintegration">Désagrégation mesurée</span><input name="disintegrationMeasured" type="number" step="0.1" placeholder="—"></label>
+            </div>
+            <p class="range-hint" data-i18n="rangeHint">N'utilisez que des limites issues de documents produit approuvés. Une plage vide n'est pas interprétée comme une limite.</p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading"><span class="step">04</span><div><h2 data-i18n="assessment">Évaluation</h2><p data-i18n="assessmentSub">Pistes à vérifier — toute action reste soumise aux procédures approuvées</p></div></div>
+            <div id="diagnostic-preview" class="diagnostic-preview"><span class="status-icon">✓</span><span data-i18n="diagnosticEmpty">Saisissez une valeur mesurée et une plage validée pour afficher le résultat de comparaison.</span></div>
+            <label class="field"><span data-i18n="investigationNotes">Notes d'investigation / actions évaluées</span><textarea name="investigationNotes" rows="3" maxlength="1000" data-i18n-placeholder="investigationPlaceholder" placeholder="Consignez vos observations. Ne modifiez pas les paramètres hors procédure approuvée."></textarea></label>
+          </section>
+          <div class="form-footer"><span class="local-note"><span>▣</span><span data-i18n="localStorage">Enregistrement local sur cet appareil</span></span><button class="primary-button" type="submit"><span>＋</span><span data-i18n="saveRecord">Enregistrer le contrôle</span></button></div>
+        </form>
+      </section>
+
+      <section id="history-view" class="view hidden">
+        <div class="history-heading"><div><h2 data-i18n="savedRecords">Contrôles enregistrés</h2><p data-i18n="historyLocal">Historique stocké uniquement dans ce navigateur</p></div><button id="export-button" class="secondary-button" type="button" disabled><span>↓</span><span data-i18n="exportCsv">Exporter CSV</span></button></div>
+        <div id="history-list"></div>
+        <div class="privacy-note"><strong data-i18n="privacyTitle">Données locales</strong><p data-i18n="privacyText">Les données ne sont ni synchronisées ni chiffrées. Exportez-les régulièrement. Évitez toute information confidentielle.</p></div>
+      </section>
+
+      <footer><span>TAB-OPTIMIZER <span id="app-version">V1.0</span></span><span data-i18n="prototype">Prototype — aide à l'investigation, pas un logiciel GMP validé</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
